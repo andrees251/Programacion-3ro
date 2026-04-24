@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+    <!-- PRACTICA 1 -->
+
+    <ul id="lista">
+
+    </ul>
+
+
+
+    <script <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    </script>
+
+
+
+
+
+
+    <script>
+
+
+    //Ejemplo FAKE API
+
+    setTimeout(()=>{
+        console.log("Datos recibidos");
+        
+    },10000);
+
+
+
+    /* PRACTICA 1 */
+
+    //Simular cargar Eventos
+
+    function obtenerEventos(callback){
+        setTimeout(() =>{
+            callback([      //una funcion que recibe una funcion
+                {titulo: "JS"},
+                {titulo:"Symfony"}
+            ]);
+        },1000);
+
+    }
+
+    obtenerEventos(function(eventos){
+        $('#lista').html("");
+        
+        eventos.forEach(e=>{
+            $('#lista').append(`<li>${e.titulo}</li>`);
+        });
+    });
+
+/* PRACTICA 2 CON JSON */
+
+    //Uso de $.get
+
+    $.get('eventos.json',function(data){ //origen , el nombre de la variable(data) no afecta en nada
+        data.forEach(e=>{
+            $('#lista').append(`<li>${e.titulo}</li>`);
+        });
+    });
+
+/* PARTE 5 */ //BUSCADOR CON AJAX(nivel real)
+
+
+
+
+    </script>
+</body>
+</html>

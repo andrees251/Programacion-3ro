@@ -1,0 +1,6 @@
+OBJETIVOS DE LA CLASE
+
+Entender qué es AJAX
+Trabajar con datos asincrónicos
+Consuma datos externos (JSON)
+🔥 Quedar listo para consumir Symfony API
