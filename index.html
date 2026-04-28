@@ -10,14 +10,23 @@
 
     <!-- PRACTICA 1 -->
 
+    <input id="buscador" type="text">
+
+    <p id="contador"></p>
+
+
+    <p id="mensaje" style="display: none;">No se encontraron resultados.</p>
+
+
+    <!-- <button type="submit">buscar</button> -->
+
     <ul id="lista">
 
     </ul>
 
 
 
-    <script <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
-    </script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 
 
@@ -63,6 +72,9 @@
     //Uso de $.get
 
     $.get('eventos.json',function(data){ //origen , el nombre de la variable(data) no afecta en nada
+
+        /* $('#contador').text(`Total: ${data.length}`); */
+
         data.forEach(e=>{
             $('#lista').append(`<li>${e.titulo}</li>`);
         });
@@ -71,6 +83,38 @@
 /* PARTE 5 */ //BUSCADOR CON AJAX(nivel real)
 
 
+$('#buscador').on('input',function(){
+    let texto=$(this).val().toLowerCase();
+
+    $.get('eventos.json',function(data){
+
+        let filtrados=data.filter(e=>
+        e.titulo.toLowerCase().includes(texto)
+
+        );
+
+        $('#lista').html("");
+
+        /* Contador */
+
+        $('#contador').text(`Total: ${filtrados.length}`);
+
+
+        /* Mensaje de no encontrado */
+
+        if (filtrados.length==0){
+            $('#mensaje').show();
+
+        } else{
+            $('#mensaje').hide();
+
+        }
+
+        filtrados.forEach(e=>{
+            $('#lista').append(`<li>${e.titulo}</li>`);
+        });
+    });
+});
 
 
     </script>
